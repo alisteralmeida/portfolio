@@ -35,6 +35,8 @@ export type CaseStudy = {
   strategy: string;
   /** Path under /public/logos, or null to use the monogram. */
   logo: string | null;
+  /** Results screenshot (Ads Manager / analytics proof), or null. */
+  shot: { src: string; width: number; height: number; alt: string } | null;
 };
 
 export type ExperienceEntry = {
@@ -93,7 +95,8 @@ export const site = {
       width: 1643,
       height: 2191,
     },
-    body: "My marketing journey started at 16. Since then I've scaled every venture I've taken on — from launching QuickMall.in during the pandemic (250+ orders/day across 3 cities) to co-founding Infivision Media, where I ran campaigns for 40+ brands across 15 industries and 5 countries. Today I lead paid advertising for a performance agency, managing multi-channel campaigns across 65+ locations. I build complete push-and-pull funnels that attract, nurture, and convert — across Google, Meta, and CRM.",
+    lead: "My marketing journey started at 16. Since then I've scaled every venture I've taken on.",
+    body: "From launching QuickMall.in during the pandemic (250+ orders/day across 3 cities) to co-founding Infivision Media, where I ran campaigns for 40+ brands across 15 industries and 5 countries. Today I lead paid advertising for a performance agency, managing multi-channel campaigns across 65+ locations. I build complete push-and-pull funnels that attract, nurture, and convert — across Google, Meta, and CRM.",
   },
 
   work: {
@@ -112,10 +115,11 @@ export const site = {
         strategy:
           "High-intent keyword strategy + budget reallocation over a 2-week optimization window.",
         logo: null,
+        shot: null,
       },
       {
-        code: "NRE",
-        title: "Canadian Real Estate — Meta Lead Gen",
+        code: "GTA",
+        title: "GTA Real Estate — Meta Lead Gen",
         category: "Real Estate",
         channel: "Meta",
         metrics: [
@@ -124,30 +128,50 @@ export const site = {
         ],
         strategy: "Audience proxy targeting + structured creative testing.",
         logo: null,
+        shot: {
+          src: "/images/work/gta-leadgen.webp",
+          width: 809,
+          height: 200,
+          alt: "Meta Ads Manager — 605 leads at $1.77 cost per lead",
+        },
       },
       {
-        code: "GTA",
-        title: "GTA Real Estate — Always-On Lead Gen",
+        code: "DHM",
+        title: "Preconstruction — Quantity to Quality",
         category: "Real Estate",
         channel: "Meta",
         metrics: [
-          { value: 2.95, prefix: "$", decimals: 2, label: "consistent CPL" },
-        ],
-        strategy: "Localized messaging + layered retargeting.",
-        logo: null,
-      },
-      {
-        code: "PRE",
-        title: "Preconstruction — Competitive Market",
-        category: "Real Estate",
-        channel: "Meta",
-        metrics: [
-          { value: 2.57, prefix: "$", decimals: 2, label: "cost per lead" },
+          { value: 2.57, prefix: "$", decimals: 2, label: "consistent CPL" },
           { value: 838, label: "leads generated" },
         ],
         strategy:
           "Funnel architecture — two-phase quantity-then-quality approach.",
         logo: null,
+        shot: {
+          src: "/images/work/dream-homes.webp",
+          width: 813,
+          height: 202,
+          alt: "Meta Ads Manager — 838 leads at $2.57 cost per lead",
+        },
+      },
+      {
+        code: "ARW",
+        title: "Competitive Preconstruction Launch",
+        category: "Real Estate",
+        channel: "Meta",
+        metrics: [
+          { value: 8.19, prefix: "$", decimals: 2, label: "CPL in a saturated launch market" },
+          { value: 244, label: "leads generated" },
+        ],
+        strategy:
+          "Held acquisition costs steady against heavy competitor spend at launch.",
+        logo: null,
+        shot: {
+          src: "/images/work/competitive-precon.webp",
+          width: 1121,
+          height: 289,
+          alt: "Meta Ads Manager — 244 leads at $8.19 cost per lead",
+        },
       },
       {
         code: "PHC",
@@ -155,10 +179,16 @@ export const site = {
         category: "Real Estate",
         channel: "Meta",
         metrics: [
-          { value: 8.19, prefix: "$", decimals: 2, label: "CPL in a thin market" },
+          { value: 2.95, prefix: "$", decimals: 2, label: "CPL in a thin market" },
         ],
         strategy: "Geo-tight targeting built for low-volume markets.",
         logo: null,
+        shot: {
+          src: "/images/work/porthope-resale.webp",
+          width: 1056,
+          height: 278,
+          alt: "Meta Ads Manager — $2.95 cost per lead on resale campaigns",
+        },
       },
     ] as CaseStudy[],
   },

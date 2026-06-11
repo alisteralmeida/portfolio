@@ -2,11 +2,12 @@ import { site } from "@/content/site";
 import CountUp from "@/components/ui/CountUp";
 import LogoBadge from "@/components/ui/LogoBadge";
 import WorkRail from "@/components/work/WorkRail";
+import WorkShot from "@/components/work/WorkShot";
 
 /**
  * Work / case studies — pinned horizontal rail on desktop (see
- * WorkRail), vertical stack on mobile. The numbers are the hero of
- * every card: oversized, gold, counting up on entry.
+ * WorkRail), vertical stack on mobile. Each card: the metric is the
+ * hero, with the real Ads Manager screenshot underneath as proof.
  */
 export default function Work() {
   return (
@@ -23,7 +24,7 @@ export default function Work() {
           return (
             <li
               key={cs.code}
-              className="flex flex-col justify-between border border-line bg-fg/[0.02] p-8 transition-colors duration-500 hover:border-accent/40 md:h-[68svh] md:w-[62vw] md:shrink-0 md:p-12 lg:w-[46vw]"
+              className="group flex flex-col border border-line bg-fg/[0.02] p-8 transition-colors duration-500 hover:border-accent/40 md:h-[72svh] md:w-[62vw] md:shrink-0 md:p-12 lg:w-[48vw]"
             >
               <div className="flex items-start justify-between gap-6">
                 <div className="flex items-center gap-5">
@@ -49,8 +50,8 @@ export default function Work() {
                 </span>
               </div>
 
-              <div data-card-num className="my-10 md:my-0">
-                <p className="display-expanded font-display text-5xl font-black text-gold-shift md:text-[clamp(4rem,7vw,7.5rem)]">
+              <div data-card-num className="my-8 md:my-auto md:py-6">
+                <p className="display-expanded font-display text-5xl font-black text-gold-shift md:text-[clamp(3.5rem,6vw,6.5rem)]">
                   <CountUp
                     value={headline.value}
                     prefix={headline.prefix}
@@ -63,7 +64,16 @@ export default function Work() {
                 </p>
               </div>
 
-              <div>
+              {cs.shot && (
+                <WorkShot
+                  src={cs.shot.src}
+                  width={cs.shot.width}
+                  height={cs.shot.height}
+                  alt={cs.shot.alt}
+                />
+              )}
+
+              <div className="mt-8 flex flex-wrap items-end justify-between gap-x-12 gap-y-4">
                 {rest.length > 0 && (
                   <dl className="flex flex-wrap gap-x-12 gap-y-4">
                     {rest.map((m) => (
@@ -83,7 +93,7 @@ export default function Work() {
                     ))}
                   </dl>
                 )}
-                <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted">
+                <p className="max-w-md text-sm leading-relaxed text-muted">
                   {cs.strategy}
                 </p>
               </div>
