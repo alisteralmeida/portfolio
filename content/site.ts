@@ -89,11 +89,9 @@ export const site = {
 
   about: {
     heading: "About",
-    portrait: {
-      src: "/images/alister.webp",
-      alt: "Alister Almeida, portrait",
-      width: 409,
-      height: 512,
+    image: {
+      src: "/images/alister-wide.webp",
+      alt: "Alister Almeida seated in a studio, lit from the left",
     },
     lead: "My marketing journey started at 16. Since then I've scaled every venture I've taken on.",
     body: "From launching QuickMall.in during the pandemic (250+ orders a day across 3 cities) to co-founding Infivision Media, I have run campaigns for 40+ brands across 15 industries and 5 countries, including Orange Theory Fitness, RE/MAX, BoomerangFX, Times Group, Doritos, and Melinda's. Beyond paid media, I build websites, engineer AI automations, and design complete push-and-pull funnels that attract, nurture, and convert across Google, Meta, and CRM.",
