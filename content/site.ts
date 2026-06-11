@@ -64,9 +64,9 @@ const stats: Stat[] = [
 
 export const site = {
   meta: {
-    title: "Alister Almeida — Performance Marketing Strategist",
+    title: "Alister Almeida | AI-Powered Performance Marketing",
     description:
-      "I turn ad spend into pipeline. 6+ years building full-funnel campaigns that generate leads and revenue, not just clicks.",
+      "AI-powered performance marketing: paid media, automation, and full-funnel builds that turn ad spend into pipeline.",
     url: "https://alisteralmeida.com", // update when the domain is live
   },
 
@@ -80,8 +80,8 @@ export const site = {
 
   hero: {
     name: "Alister Almeida",
-    role: "Performance Marketing Strategist — Paid Media, Demand Gen, Growth",
-    hook: "I turn ad spend into pipeline. 6+ years building full-funnel campaigns that generate leads and revenue, not just clicks.",
+    role: "AI-Powered Performance Marketing · Paid Media · Automation",
+    hook: "I turn ad spend into pipeline. AI-driven funnels, paid media, and automation for brands that want revenue, not just clicks. 40+ brands, 15 industries, 5 countries.",
     scrollCue: "Scroll",
   },
 
@@ -91,20 +91,20 @@ export const site = {
     heading: "About",
     portrait: {
       src: "/images/alister.webp",
-      alt: "Alister Almeida — portrait",
-      width: 1643,
-      height: 2191,
+      alt: "Alister Almeida, portrait",
+      width: 409,
+      height: 512,
     },
     lead: "My marketing journey started at 16. Since then I've scaled every venture I've taken on.",
-    body: "From launching QuickMall.in during the pandemic (250+ orders/day across 3 cities) to co-founding Infivision Media, where I ran campaigns for 40+ brands across 15 industries and 5 countries. Today I lead paid advertising for a performance agency, managing multi-channel campaigns across 65+ locations. I build complete push-and-pull funnels that attract, nurture, and convert — across Google, Meta, and CRM.",
+    body: "From launching QuickMall.in during the pandemic (250+ orders a day across 3 cities) to co-founding Infivision Media, I have run campaigns for 40+ brands across 15 industries and 5 countries, including Orange Theory Fitness, RE/MAX, BoomerangFX, Times Group, Doritos, and Melinda's. Beyond paid media, I build websites, engineer AI automations, and design complete push-and-pull funnels that attract, nurture, and convert across Google, Meta, and CRM.",
   },
 
   work: {
-    heading: "Selected Work",
+    heading: "Client Results",
     cases: [
       {
         code: "RDM",
-        title: "Aesthetics Clinic — Search Domination",
+        title: "Aesthetics Clinic · Search Domination",
         category: "Aesthetics",
         channel: "Google Search",
         metrics: [
@@ -119,7 +119,7 @@ export const site = {
       },
       {
         code: "GTA",
-        title: "GTA Real Estate — Meta Lead Gen",
+        title: "GTA Real Estate · Meta Lead Gen",
         category: "Real Estate",
         channel: "Meta",
         metrics: [
@@ -132,12 +132,12 @@ export const site = {
           src: "/images/work/gta-leadgen.webp",
           width: 809,
           height: 200,
-          alt: "Meta Ads Manager — 605 leads at $1.77 cost per lead",
+          alt: "Meta Ads Manager: 605 leads at $1.77 cost per lead",
         },
       },
       {
         code: "DHM",
-        title: "Preconstruction — Quantity to Quality",
+        title: "Preconstruction · Quantity to Quality",
         category: "Real Estate",
         channel: "Meta",
         metrics: [
@@ -145,13 +145,13 @@ export const site = {
           { value: 838, label: "leads generated" },
         ],
         strategy:
-          "Funnel architecture — two-phase quantity-then-quality approach.",
+          "Funnel architecture built in two phases: quantity first, then quality.",
         logo: null,
         shot: {
           src: "/images/work/dream-homes.webp",
           width: 813,
           height: 202,
-          alt: "Meta Ads Manager — 838 leads at $2.57 cost per lead",
+          alt: "Meta Ads Manager: 838 leads at $2.57 cost per lead",
         },
       },
       {
@@ -170,12 +170,12 @@ export const site = {
           src: "/images/work/competitive-precon.webp",
           width: 1121,
           height: 289,
-          alt: "Meta Ads Manager — 244 leads at $8.19 cost per lead",
+          alt: "Meta Ads Manager: 244 leads at $8.19 cost per lead",
         },
       },
       {
         code: "PHC",
-        title: "Port Hope & Cobourg — Resale",
+        title: "Port Hope & Cobourg · Resale",
         category: "Real Estate",
         channel: "Meta",
         metrics: [
@@ -187,38 +187,52 @@ export const site = {
           src: "/images/work/porthope-resale.webp",
           width: 1056,
           height: 278,
-          alt: "Meta Ads Manager — $2.95 cost per lead on resale campaigns",
+          alt: "Meta Ads Manager: $2.95 cost per lead on resale campaigns",
         },
       },
     ] as CaseStudy[],
   },
 
+  brands: {
+    heading: "40+ brands · 15 industries · 5 countries",
+    logos: [
+      { name: "Orange Theory Fitness", logo: "/logos/orangetheory.svg" },
+      { name: "RE/MAX", logo: "/logos/remax.svg" },
+      { name: "BoomerangFX", logo: "/logos/boomerangfx.svg" },
+      { name: "Du Monde Eyecare", logo: "/logos/dumonde.webp" },
+      { name: "Times Group", logo: "/logos/timesgroup.svg" },
+      { name: "Doritos", logo: "/logos/doritos.webp" },
+      { name: "Melinda's", logo: "/logos/melindas.webp" },
+      { name: "McAfee", logo: "/logos/mcafee.svg" },
+    ],
+  },
+
   capabilities: {
-    heading: "Capabilities",
+    heading: "What I Do",
     groups: [
       {
         title: "Paid Media",
-        items: ["Google Ads", "Meta Ads", "Retargeting", "Conversion Tracking"],
+        items: ["Google Ads", "Meta Ads", "Programmatic", "Retargeting"],
       },
       {
-        title: "Demand Gen & Funnel Architecture",
-        items: ["Push-and-pull funnels", "Offer strategy", "Landing pages"],
+        title: "AI Automation",
+        items: ["AI agents", "Chatbots", "n8n", "Make.com", "Zapier"],
       },
       {
-        title: "CRM & Automation",
+        title: "Lead Gen & Sales",
+        items: ["Demand gen", "Funnel architecture", "Offer strategy", "CRO"],
+      },
+      {
+        title: "Web & Funnel Builds",
+        items: ["Websites", "Landing pages", "E-commerce"],
+      },
+      {
+        title: "CRM & Lifecycle",
         items: ["HubSpot", "Salesforce", "GoHighLevel"],
       },
       {
-        title: "Analytics",
-        items: ["GA4", "Tag Manager", "UTM", "Meta Pixel"],
-      },
-      {
-        title: "Marketing Automation",
-        items: ["n8n", "Make.com", "Zapier"],
-      },
-      {
-        title: "Strategy",
-        items: ["Full-funnel strategy", "Revenue attribution"],
+        title: "Analytics & Attribution",
+        items: ["GA4", "Tag Manager", "UTM", "Meta Pixel", "Revenue attribution"],
       },
     ] as CapabilityGroup[],
   },
@@ -229,42 +243,42 @@ export const site = {
       {
         role: "Senior Specialist, Paid Advertising (Team Lead)",
         org: "BoomerangFX",
-        dates: "Aug 2025 — Present",
+        dates: "Aug 2025 - Present",
         monogram: "BFX",
-        logo: null,
+        logo: "/logos/boomerangfx.svg",
       },
       {
         role: "Paid Advertising (Social & Programmatic), Freelance Contract",
         org: "Orange Theory Fitness (H2O Digital)",
-        dates: "Nov 2025 — Apr 2026",
+        dates: "Nov 2025 - Apr 2026",
         monogram: "OTF",
-        logo: null,
+        logo: "/logos/orangetheory.svg",
       },
       {
         role: "Marketing Manager",
         org: "MMNovatech (RE/MAX Millennium & NovaCRM)",
-        dates: "Jan 2025 — Aug 2025",
+        dates: "Jan 2025 - Aug 2025",
         monogram: "MMN",
-        logo: null,
+        logo: "/logos/remax.svg",
       },
       {
         role: "Marketing & Sales Specialist",
         org: "McAfee",
-        dates: "Jan 2024 — Jan 2025",
+        dates: "Jan 2024 - Jan 2025",
         monogram: "MCA",
-        logo: null,
+        logo: "/logos/mcafee.svg",
       },
       {
         role: "Business Director",
         org: "Infivision Media",
-        dates: "Jan 2021 — Jan 2024",
+        dates: "Jan 2021 - Jan 2024",
         monogram: "IVM",
         logo: null,
       },
       {
         role: "Founder & Growth Lead",
         org: "QuickMall.in",
-        dates: "Feb 2020 — Jan 2021",
+        dates: "Feb 2020 - Jan 2021",
         monogram: "QM",
         logo: null,
       },
@@ -283,6 +297,8 @@ export const site = {
 
   contact: {
     heading: "Let's talk",
+    tagline:
+      "Have a pipeline problem or a project in mind? I take on a small number of client engagements: paid media, AI automation, funnels, and web builds.",
     email: "alisteral27@gmail.com",
     phone: "+1 (437) 955-5875",
     location: "Toronto, ON",

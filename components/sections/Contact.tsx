@@ -20,6 +20,12 @@ export default function Contact() {
           {site.contact.heading}
         </RevealLines>
 
+        <Reveal delay={0.15}>
+          <p className="mt-10 max-w-xl text-base leading-[1.8] text-fg/70 md:text-lg">
+            {site.contact.tagline}
+          </p>
+        </Reveal>
+
         <Reveal delay={0.2}>
           <Magnetic className="mt-14 inline-block">
             <ScrambleLink
@@ -57,7 +63,7 @@ export default function Contact() {
       <div className="border-t border-line py-6" aria-hidden="true">
         <Marquee duration={20}>
           <span className="display-expanded mx-6 whitespace-nowrap font-display text-4xl font-black uppercase text-fg/10 md:text-6xl">
-            {site.hero.name} —&nbsp;
+            {site.hero.name} ·&nbsp;
           </span>
         </Marquee>
       </div>
