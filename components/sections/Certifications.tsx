@@ -1,25 +1,30 @@
 import { site } from "@/content/site";
+import Marquee from "@/components/ui/Marquee";
 
 /**
- * Certifications strip — milestone (a) static; becomes part of the
- * marquee motion pass in milestone (e).
+ * Certifications — an infinite marquee strip (pauses under reduced
+ * motion; the full list stays readable to screen readers via the
+ * aria-label on the marquee).
  */
 export default function Certifications() {
   return (
     <section
-      aria-label="Certifications"
-      className="border-t border-line px-6 py-12 md:px-12"
+      aria-label={`Certifications: ${site.certifications.join(", ")}`}
+      className="border-t border-line py-10"
     >
-      <ul className="flex flex-wrap items-center gap-x-10 gap-y-4">
+      <Marquee duration={26}>
         {site.certifications.map((cert) => (
-          <li
+          <span
             key={cert}
-            className="text-xs uppercase tracking-[0.25em] text-muted"
+            className="mx-8 flex items-center gap-8 whitespace-nowrap font-display text-sm font-bold uppercase tracking-[0.25em] text-muted"
           >
             {cert}
-          </li>
+            <span aria-hidden="true" className="text-accent">
+              ✦
+            </span>
+          </span>
         ))}
-      </ul>
+      </Marquee>
     </section>
   );
 }

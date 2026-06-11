@@ -1,9 +1,9 @@
 import { site } from "@/content/site";
+import ScrambleLink from "@/components/ui/ScrambleLink";
 
 /**
- * Fixed anchored nav. Server component — the smooth glide on anchor
- * clicks comes from Lenis (`anchors: true`), no JS needed here.
- * Hover/magnetic treatments arrive in the polish milestone.
+ * Fixed anchored nav. Anchor clicks glide via Lenis (`anchors: true`);
+ * labels scramble on hover (ScrambleLink).
  */
 export default function Nav() {
   return (
@@ -21,12 +21,11 @@ export default function Nav() {
         <ul className="hidden items-center gap-8 md:flex">
           {site.nav.map((item) => (
             <li key={item.href}>
-              <a
+              <ScrambleLink
                 href={item.href}
+                label={item.label.toUpperCase()}
                 className="text-xs uppercase tracking-[0.25em] text-muted transition-colors duration-300 hover:text-accent"
-              >
-                {item.label}
-              </a>
+              />
             </li>
           ))}
         </ul>

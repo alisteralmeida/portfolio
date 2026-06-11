@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Archivo, Space_Grotesk } from "next/font/google";
 import { site } from "@/content/site";
 import SmoothScroll from "@/components/providers/SmoothScroll";
+import Preloader from "@/components/ui/Preloader";
+import Cursor from "@/components/ui/Cursor";
 import "./globals.css";
 
 /*
@@ -47,7 +49,11 @@ export default function RootLayout({
       <body
         className={`${archivo.variable} ${grotesk.variable} bg-bg font-body text-fg antialiased`}
       >
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <Preloader />
+          <Cursor />
+          {children}
+        </SmoothScroll>
       </body>
     </html>
   );

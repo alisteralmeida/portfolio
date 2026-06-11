@@ -51,6 +51,15 @@ export type CapabilityGroup = {
   items: string[];
 };
 
+const stats: Stat[] = [
+  { value: 3, prefix: "$", suffix: "M+", label: "ad spend managed" },
+  { value: 12000, suffix: "+", label: "qualified leads generated" },
+  { value: 7, prefix: "$", suffix: "M+", label: "revenue driven" },
+  { value: 65, suffix: "+", label: "clinic locations" },
+  { value: 45, suffix: "%+", label: "cost-per-lead reduction" },
+  { value: 6, prefix: "up to ", suffix: "x", label: "ROAS" },
+];
+
 export const site = {
   meta: {
     title: "Alister Almeida — Performance Marketing Strategist",
@@ -74,17 +83,16 @@ export const site = {
     scrollCue: "Scroll",
   },
 
-  stats: [
-    { value: 3, prefix: "$", suffix: "M+", label: "ad spend managed" },
-    { value: 12000, suffix: "+", label: "qualified leads generated" },
-    { value: 7, prefix: "$", suffix: "M+", label: "revenue driven" },
-    { value: 65, suffix: "+", label: "clinic locations" },
-    { value: 45, suffix: "%+", label: "cost-per-lead reduction" },
-    { value: 6, prefix: "up to ", suffix: "x", label: "ROAS" },
-  ] satisfies Stat[],
+  stats,
 
   about: {
     heading: "About",
+    portrait: {
+      src: "/images/alister.webp",
+      alt: "Alister Almeida — portrait",
+      width: 1643,
+      height: 2191,
+    },
     body: "My marketing journey started at 16. Since then I've scaled every venture I've taken on — from launching QuickMall.in during the pandemic (250+ orders/day across 3 cities) to co-founding Infivision Media, where I ran campaigns for 40+ brands across 15 industries and 5 countries. Today I lead paid advertising for a performance agency, managing multi-channel campaigns across 65+ locations. I build complete push-and-pull funnels that attract, nurture, and convert — across Google, Meta, and CRM.",
   },
 
@@ -152,7 +160,7 @@ export const site = {
         strategy: "Geo-tight targeting built for low-volume markets.",
         logo: null,
       },
-    ] satisfies CaseStudy[],
+    ] as CaseStudy[],
   },
 
   capabilities: {
@@ -182,7 +190,7 @@ export const site = {
         title: "Strategy",
         items: ["Full-funnel strategy", "Revenue attribution"],
       },
-    ] satisfies CapabilityGroup[],
+    ] as CapabilityGroup[],
   },
 
   experience: {
@@ -230,7 +238,7 @@ export const site = {
         monogram: "QM",
         logo: null,
       },
-    ] satisfies ExperienceEntry[],
+    ] as ExperienceEntry[],
   },
 
   certifications: [

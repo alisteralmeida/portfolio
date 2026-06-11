@@ -69,3 +69,30 @@ body {
 .tabular {
   font-variant-numeric: tabular-nums;
 }
+
+/* Marquee ------------------------------------------------------------- */
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  animation: marquee-scroll linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Custom cursor -------------------------------------------------------- */
+
+/* Only hide the native cursor when the custom one is actually running
+   (pointer-fine + motion allowed); touch and keyboard are unaffected. */
+html.has-cursor,
+html.has-cursor a,
+html.has-cursor button {
+  cursor: none;
+}

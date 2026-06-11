@@ -1,9 +1,10 @@
 import { site } from "@/content/site";
-import { formatStat } from "@/lib/format";
+import CountUp from "@/components/ui/CountUp";
+import Reveal from "@/components/ui/Reveal";
 
 /**
- * Stats band — milestone (a) renders the final values statically;
- * scroll-triggered count-ups arrive in milestone (c) on this markup.
+ * Stats band — numbers count up from zero as the band scrolls into
+ * view; each cell rises in with a stagger.
  */
 export default function Stats() {
   return (
@@ -13,15 +14,20 @@ export default function Stats() {
       className="border-y border-line px-6 py-20 md:px-12 md:py-28"
     >
       <dl className="grid grid-cols-2 gap-x-8 gap-y-14 md:grid-cols-3">
-        {site.stats.map((stat) => (
-          <div key={stat.label}>
-            <dd className="display-expanded tabular font-display text-4xl font-black md:text-6xl">
-              {formatStat(stat)}
+        {site.stats.map((stat, i) => (
+          <Reveal key={stat.label} delay={i * 0.08}>
+            <dd className="display-expanded font-display text-4xl font-black md:text-6xl">
+              <CountUp
+                value={stat.value}
+                prefix={stat.prefix}
+                suffix={stat.suffix}
+                decimals={stat.decimals}
+              />
             </dd>
             <dt className="mt-3 text-xs uppercase tracking-[0.2em] text-muted">
               {stat.label}
             </dt>
-          </div>
+          </Reveal>
         ))}
       </dl>
     </section>

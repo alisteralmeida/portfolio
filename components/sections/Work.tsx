@@ -1,26 +1,29 @@
 import { site } from "@/content/site";
-import { formatStat } from "@/lib/format";
+import CountUp from "@/components/ui/CountUp";
 import LogoBadge from "@/components/ui/LogoBadge";
+import WorkRail from "@/components/work/WorkRail";
 
 /**
- * Work / case studies — milestone (a) renders the cards as a simple
- * vertical stack so content and hierarchy can be reviewed. The pinned
- * horizontal-scroll treatment (the centerpiece) is milestone (d).
+ * Work / case studies — pinned horizontal rail on desktop (see
+ * WorkRail), vertical stack on mobile. The numbers are the hero of
+ * every card: oversized, gold, counting up on entry.
  */
 export default function Work() {
   return (
-    <section id="work" className="px-6 py-24 md:px-12 md:py-36">
-      <h2 className="text-xs uppercase tracking-[0.3em] text-accent">
-        {site.work.heading}
-      </h2>
-
-      <ol className="mt-12 space-y-6">
+    <section id="work" className="relative border-t border-line py-24 md:py-0">
+      <WorkRail
+        heading={
+          <h2 className="text-xs uppercase tracking-[0.3em] text-accent">
+            {site.work.heading}
+          </h2>
+        }
+      >
         {site.work.cases.map((cs, i) => {
           const [headline, ...rest] = cs.metrics;
           return (
             <li
               key={cs.code}
-              className="border border-line bg-fg/[0.02] p-8 md:p-12"
+              className="flex flex-col justify-between border border-line bg-fg/[0.02] p-8 transition-colors duration-500 hover:border-accent/40 md:h-[68svh] md:w-[62vw] md:shrink-0 md:p-12 lg:w-[46vw]"
             >
               <div className="flex items-start justify-between gap-6">
                 <div className="flex items-center gap-5">
@@ -46,36 +49,48 @@ export default function Work() {
                 </span>
               </div>
 
-              {/* The numbers are the hero of each card. */}
-              <p className="display-expanded tabular mt-10 font-display text-5xl font-black text-gold-shift md:text-7xl">
-                {formatStat(headline)}
-              </p>
-              <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted">
-                {headline.label}
-              </p>
+              <div data-card-num className="my-10 md:my-0">
+                <p className="display-expanded font-display text-5xl font-black text-gold-shift md:text-[clamp(4rem,7vw,7.5rem)]">
+                  <CountUp
+                    value={headline.value}
+                    prefix={headline.prefix}
+                    suffix={headline.suffix}
+                    decimals={headline.decimals}
+                  />
+                </p>
+                <p className="mt-2 text-xs uppercase tracking-[0.2em] text-muted">
+                  {headline.label}
+                </p>
+              </div>
 
-              {rest.length > 0 && (
-                <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-4">
-                  {rest.map((m) => (
-                    <div key={m.label}>
-                      <dd className="tabular font-display text-2xl font-bold">
-                        {formatStat(m)}
-                      </dd>
-                      <dt className="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted">
-                        {m.label}
-                      </dt>
-                    </div>
-                  ))}
-                </dl>
-              )}
-
-              <p className="mt-8 max-w-xl text-sm leading-relaxed text-muted">
-                {cs.strategy}
-              </p>
+              <div>
+                {rest.length > 0 && (
+                  <dl className="flex flex-wrap gap-x-12 gap-y-4">
+                    {rest.map((m) => (
+                      <div key={m.label}>
+                        <dd className="font-display text-2xl font-bold">
+                          <CountUp
+                            value={m.value}
+                            prefix={m.prefix}
+                            suffix={m.suffix}
+                            decimals={m.decimals}
+                          />
+                        </dd>
+                        <dt className="mt-1 text-[10px] uppercase tracking-[0.2em] text-muted">
+                          {m.label}
+                        </dt>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                <p className="mt-6 max-w-xl text-sm leading-relaxed text-muted">
+                  {cs.strategy}
+                </p>
+              </div>
             </li>
           );
         })}
-      </ol>
+      </WorkRail>
     </section>
   );
 }
