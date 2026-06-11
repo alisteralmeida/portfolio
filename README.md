@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Alister Almeida — Portfolio
 
-## Getting Started
+Cinematic, scroll-driven portfolio for a senior performance marketer.
+Next.js 15 (App Router) · TypeScript · Tailwind CSS v4 · GSAP + ScrollTrigger · Lenis · Framer Motion · React Three Fiber + drei.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Editing content
 
-To learn more about Next.js, take a look at the following resources:
+All copy, stats, case studies, experience entries, and contact info live in
+[`content/site.ts`](content/site.ts) — edit there, no component changes needed.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Logos
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Drop official logo files into `public/logos/` and point the matching
+`logo` field in `content/site.ts` at them (e.g. `"/logos/boomerangfx.svg"`).
+Until then, entries show an initials monogram fallback. SVG preferred
+(enables the draw-on reveal); PNG/WebP also supported (clip/scale reveal).
 
-## Deploy on Vercel
+## Design tokens
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The full palette (one amber/gold accent on near-black) and font mappings
+live in the token block at the top of [`app/globals.css`](app/globals.css) —
+swap colors there and the whole site follows.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+Push to GitHub and import into Vercel (framework preset: Next.js, no env
+vars required). Exact commands are provided at the end of the build.

@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
+/* ------------------------------------------------------------------ */
+/* DESIGN TOKENS — the single place to swap the palette.               */
+/* One accent only: amber/gold on near-black. `--accent-deep` is a     */
+/* darker shade of the SAME hue, used only for the display-type        */
+/* gradient shift — it is not a second color.                          */
+/* ------------------------------------------------------------------ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #070707;
+  --fg: #ffffff;
+  --accent: #f7a71f;
+  --accent-deep: #a86a07;
+  --muted: rgba(255, 255, 255, 0.55);
+  --line: rgba(255, 255, 255, 0.1);
 }
 
+/* Map tokens into Tailwind v4 theme so utilities like `bg-bg`,
+   `text-accent`, `border-line`, `font-display` exist everywhere. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-display: var(--font-archivo);
+  --font-body: var(--font-grotesk);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+}
+
+/* Brand selection + visible keyboard focus, sitewide. */
+::selection {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Display type helpers ------------------------------------------------ */
+
+/* Archivo variable width axis — oversized headlines run expanded. */
+.display-expanded {
+  font-stretch: 125%;
+}
+
+/* Accent → deeper-gold shade-shift for kinetic display type.
+   Same hue, darker stop; the only "gradient" allowed in the palette. */
+.text-gold-shift {
+  background: linear-gradient(100deg, var(--accent) 20%, var(--accent-deep) 95%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Count-up numbers must not jitter horizontally while animating. */
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
